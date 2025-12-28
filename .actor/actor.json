@@ -1,0 +1,18 @@
+{
+	"actorSpecification": 1,
+	"name": "cern-opendata-actor",
+	"title": "CERN OpenData Harvester",
+	"description": "Harvests CERN OpenData records via sitemaps and recid ranges, emitting cleaned dataset rows.",
+	"version": "0.1.0",
+	"buildTag": "latest",
+	"meta": {
+		"templateId": "python-crawlee-beautifulsoup",
+		"generatedBy": "gpt-5"
+	},
+	"input": "./input_schema.json",
+	"output": "./output_schema.json",
+	"storages": {
+		"dataset": "./dataset_schema.json"
+	},
+	"dockerfile": "../Dockerfile"
+}

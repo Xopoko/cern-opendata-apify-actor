@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a problem or regression
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting a bug. Please fill out the details below."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened? What did you expect to happen?
+      placeholder: "Example: The actor fails during sitemap scan with a 500 error."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide steps or minimal input to reproduce the issue.
+      placeholder: "1. Set enableRecidScan=false\n2. Run apify run\n3. See error..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      description: Paste relevant logs.
+      render: shell
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Apify CLI version.
+      placeholder: "macOS 14, Python 3.12, Apify CLI 3.x"

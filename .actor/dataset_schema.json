@@ -1,0 +1,68 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "id",
+                    "title",
+                    "type",
+                    "experiment",
+                    "availability",
+                    "file_count",
+                    "portal_url",
+                    "api_url",
+                    "created",
+                    "updated"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "id": {
+                        "label": "ID",
+                        "format": "text"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "type": {
+                        "label": "Type",
+                        "format": "text"
+                    },
+                    "experiment": {
+                        "label": "Experiment",
+                        "format": "text"
+                    },
+                    "availability": {
+                        "label": "Availability",
+                        "format": "text"
+                    },
+                    "file_count": {
+                        "label": "Files",
+                        "format": "number"
+                    },
+                    "portal_url": {
+                        "label": "Portal",
+                        "format": "link"
+                    },
+                    "api_url": {
+                        "label": "API",
+                        "format": "link"
+                    },
+                    "created": {
+                        "label": "Created",
+                        "format": "date"
+                    },
+                    "updated": {
+                        "label": "Updated",
+                        "format": "date"
+                    }
+                }
+            }
+        }
+    }
+}

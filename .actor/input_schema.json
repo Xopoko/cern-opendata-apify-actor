@@ -1,0 +1,102 @@
+{
+    "title": "CERN OpenData Harvester",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sitemapIndexUrl": {
+            "title": "Sitemap index URL",
+            "type": "string",
+            "description": "Root sitemap index to scan for record and docs entries.",
+            "default": "https://opendata.cern.ch/sitemap.xml",
+            "editor": "textfield"
+        },
+        "enableSitemapScan": {
+            "title": "Use sitemap crawl",
+            "type": "boolean",
+            "description": "Fetch entries discovered in sitemap files.",
+            "default": true
+        },
+        "enableRecidScan": {
+            "title": "Use recid range scan",
+            "type": "boolean",
+            "description": "Iterate numeric recid ranges to catch records missing from sitemaps.",
+            "default": true
+        },
+        "maxWorkers": {
+            "title": "Max concurrent sitemap fetches",
+            "type": "integer",
+            "description": "Concurrency for fetching individual API entries discovered via sitemaps.",
+            "default": 12,
+            "minimum": 1,
+            "maximum": 32
+        },
+        "retries": {
+            "title": "HTTP retries",
+            "type": "integer",
+            "description": "Retry attempts for failed HTTP calls.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10
+        },
+        "recidMax": {
+            "title": "Recid upper bound",
+            "type": "integer",
+            "description": "Highest recid to scan when iterating numeric ranges.",
+            "default": 120000,
+            "minimum": 0
+        },
+        "recidStep": {
+            "title": "Recid step",
+            "type": "integer",
+            "description": "Size of each recid slice when querying the search API.",
+            "default": 500,
+            "minimum": 1
+        },
+        "pageSize": {
+            "title": "API page size",
+            "type": "integer",
+            "description": "Number of records to request per search page.",
+            "default": 200,
+            "minimum": 10,
+            "maximum": 1000
+        },
+        "skipIds": {
+            "title": "IDs to skip",
+            "type": "array",
+            "description": "Record or docs IDs to omit (known non-data pages).",
+            "items": {
+                "type": "string"
+            },
+            "editor": "stringList",
+            "default": [
+                "about",
+                "about-jade",
+                "jade-mc-generation",
+                "jade-getting-started",
+                "cern-open-data-policy-for-lhc-experiments",
+                "cod-search-tips",
+                "jade-software",
+                "cod-portal-upgrade-2024-01-31",
+                "jade-virtual-machine",
+                "simulated-dataset-categories",
+                "privacy-policy",
+                "terms-of-use",
+                "welcome",
+                "ten-years-of-cern-open-data-portal"
+            ]
+        },
+        "storeRaw": {
+            "title": "Store raw API responses",
+            "type": "boolean",
+            "description": "Save raw payloads to the default key-value store alongside simplified dataset items.",
+            "default": false
+        },
+        "rawKeyValuePrefix": {
+            "title": "Raw KV key prefix",
+            "type": "string",
+            "description": "Prefix used for raw payload keys when storeRaw is enabled.",
+            "default": "raw-cern-opendata/",
+            "editor": "textfield"
+        }
+    }
+}
